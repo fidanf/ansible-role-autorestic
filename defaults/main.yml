@@ -5,6 +5,11 @@ restic_download_latest_ver: true  # Change to 'false' to pin to a specific versi
 restic_pinned_ver: 0.12.1  # Overriden by 'restic_download_latest_ver' variable
 restic_distro: ""  # empty = auto from ansible_facts.architecture
 
+# Install bzip2 through the system package manager before unpacking the
+# releases. Set to false on hosts without one (e.g. Synology DSM) where
+# bzip2 is already present.
+autorestic_install_bzip2: true
+
 restic_gh_url: https://github.com/restic/restic/releases/download
 restic_download_directory: "/tmp/restic"
 

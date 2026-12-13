@@ -60,6 +60,7 @@
         mode: +x
 
     - name: Ensure bzip2 is installed
+      when: autorestic_install_bzip2 | bool
       ansible.builtin.package:
         name: bzip2
         state: present
