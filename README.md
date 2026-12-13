@@ -43,6 +43,7 @@ The role installs `bzip2` through `ansible.builtin.package` before unpacking the
 
 ```yaml
 autorestic_install_bzip2: false
+autorestic_manage_user: false  # no usermod/useradd; autorestic_config_user must already exist
 ```
 
 ### Binary architecture (distro)
