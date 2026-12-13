@@ -37,6 +37,14 @@ autorestic_config_group: "{{ autorestic_config_user }}"
 ```
 The other variables, like `restic_gh_url`, `restic_install_directory`, etc I do not recommend changing unless you want to customize the install.
 
+### Hosts without a package manager
+
+The role installs `bzip2` through `ansible.builtin.package` before unpacking the releases. On hosts without a supported package manager where `bzip2` is already present (e.g. Synology DSM), skip that step:
+
+```yaml
+autorestic_install_bzip2: false
+```
+
 ### Binary architecture (distro)
 
 By default the role picks the correct GitHub release asset for the target host from `ansible_facts.architecture` (requires `gather_facts: true`). Empty `restic_distro` / `autorestic_distro` means auto-detect.
