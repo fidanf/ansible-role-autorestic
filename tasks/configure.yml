@@ -1,11 +1,13 @@
 ---
 - name: Make sure autorestic user exists
+  when: autorestic_manage_user | bool
   ansible.builtin.user:
     name: "{{ autorestic_config_user }}"
   register: autorestic_user_register
   become: true
 
 - name: Set autorestic_user_directory variable
+  when: autorestic_manage_user | bool
   ansible.builtin.set_fact:
     autorestic_user_directory: "{{ autorestic_user_register.home }}"
 

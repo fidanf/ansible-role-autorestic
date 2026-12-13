@@ -29,6 +29,9 @@ autorestic_install_path: "{{ autorestic_install_directory }}/autorestic"
 
 ### Autorestic Config
 autorestic_config_user: root
+# Ensure autorestic_config_user exists (ansible.builtin.user). Set to false on
+# hosts without usermod/useradd (e.g. Synology DSM) when the user exists.
+autorestic_manage_user: true
 autorestic_config_yaml: CHANGEME  # autorestic configuration in yaml
 autorestic_config_directory: /home/{{ autorestic_config_user }}/.config/autorestic
 autorestic_config_path: "{{ autorestic_config_directory }}/.autorestic.yml"
